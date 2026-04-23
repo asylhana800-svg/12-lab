@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Тауарлар тізімі</h1>
+    <div class="product-list">
+        {% for prod in products %}
+            <div class="product-item" style="border: 1px solid #ccc; margin: 10px; padding: 10px;">
+                <h3>{{ prod.title }}</h3>
+                <p>Бағасы: {{ prod.price }} тг</p>
+                <a href="{% url 'product_detail' prod.id %}">Толығырақ көру</a>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}

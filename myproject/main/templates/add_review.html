@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}Пікір қалдыру{% endblock %}
+
+{% block content %}
+    <h1>"{{ product.title }}" тауарына пікір жазу</h1>
+    <div class="form-container">
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p}}
+            <button type="submit" class="button">Пікірді жіберу</button>
+        </form>
+    </div>
+    <br>
+    <a href="{% url 'product_detail' product.id %}">← Тауарға қайту</a>
+{% endblock %}

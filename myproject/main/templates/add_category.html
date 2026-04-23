@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}Жаңа санат қосу{% endblock %}
+
+{% block content %}
+    <h1>Жаңа санат жасау</h1>
+    <div class="form-container">
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="button">Санатты сақтау</button>
+        </form>
+    </div>
+    <br>
+    <a href="{% url 'home' %}">← Басты бетке қайту</a>
+{% endblock %}

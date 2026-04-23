@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}Басты бет{% endblock %}
+
+{% block content %}
+    <h1>Біздің санаттар</h1>
+    <ul>
+        {% for cat in categories %}
+            <li>{{ cat.name }}</li>{{ cat.description }}
+        {% endfor %}
+        
+    </ul>
+    
+{% endblock %}
